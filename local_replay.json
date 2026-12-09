@@ -1,0 +1,174 @@
+{
+  "environment": {
+    "os": "Windows x64",
+    "compiler": "MSVC 14.44.35207",
+    "sdk": "10.0.26100.0",
+    "python": "3.12.2"
+  },
+  "maximum_seconds_per_native_process": 300,
+  "full_replay": {
+    "tables": {
+      "Q16_to_Q50_signatures": 3326400,
+      "Q16_to_Q50_partial_assignments": 4764760,
+      "Q16_CRT": 92160,
+      "T16_CRT": 92160,
+      "W8_signatures": 829440,
+      "projection_signatures": 207360
+    },
+    "printed_tables_checked": 5,
+    "terminality": {
+      "quartet_extensions": {
+        "20": 341227,
+        "21": 248336,
+        "30": 12820,
+        "40": 198,
+        "45": 23,
+        "49": 2,
+        "50": 0
+      },
+      "unique_triples": [
+        1,
+        10,
+        11,
+        16
+      ],
+      "triple_extensions": 0,
+      "empty_target_control": 1728000
+    },
+    "finite_W8": {
+      "CompleteCatalogue": {
+        "status": "PASS",
+        "normalized_B_maps_examined": 129600,
+        "admissible_B_maps": 432,
+        "off_diagonal_RGS_colourings": 2808,
+        "valid_C_cases_before_B_relabelling": 2672,
+        "independent_canonical_models": 1336,
+        "all_extension_candidates_recomputed": 590436,
+        "all_compatibility_edges_recomputed": 5280750,
+        "triangles_without_fourth_common_neighbour": 142358,
+        "four_extension_models": 0,
+        "mismatches": 0
+      },
+      "VerifiedExtensions": {
+        "status": "PASS",
+        "complementary_B_matchings": 8,
+        "B_mark_assignments": 216,
+        "off_diagonal_C_partitions": 1404,
+        "C_mark_assignments_checked": 298404,
+        "canonical_models": 1336,
+        "direct_shared_D_prefix_checks": 961920,
+        "candidate_maps_available_per_model": 1814400,
+        "extension_candidates": 590436,
+        "compatibility_edges": 5280750,
+        "four_extension_cliques": 0,
+        "mismatches": 0
+      },
+      "DoubleOwners": {
+        "status": "PASS",
+        "second_owner_models_examined": 15120,
+        "compatible_owner_pairs": 193,
+        "two_event_histogram": [
+          139,
+          36,
+          18
+        ],
+        "zero_two_event_models": 139,
+        "models_with_nonowner_Bmaps": 139
+      },
+      "CatalogueAudit": {
+        "status": "PASS",
+        "integer_Ccodes": 625,
+        "second_owner_models": 15120,
+        "compatible_pairs": 193,
+        "two_event_histogram": [
+          139,
+          36,
+          18
+        ],
+        "full_keys_compared": 139,
+        "direct_pair_prefix_checks": 804286,
+        "mismatches": 0
+      },
+      "OwnerCores": {
+        "status": "PASS",
+        "owner_models_visited": 139,
+        "owner_models_exhausted": 139,
+        "Bfamilies_tested": 780342,
+        "found_six_quartets_ABC": false,
+        "exhausted_catalogue": true,
+        "ABCpair_prefix_checks": 0
+      },
+      "IndependentCores_v2": {
+        "status": "PASS",
+        "owner_models": 139,
+        "full_quartet_candidates": 143276,
+        "maximum_candidates_per_model": 3340,
+        "compatibility_edges": 704040,
+        "four_quartet_cores": 0,
+        "direct_candidate_prefix_checks": 34386240,
+        "exhausted_catalogue": true
+      },
+      "NormalizationAudit": {
+        "status": "PASS",
+        "owner_base_prefix_checks": 86400,
+        "restricted_Bmaps": 84,
+        "pair_criterion_equivalences": 112896,
+        "named_domain_cases": 672,
+        "full_named_domain_prefix_checks": 161280,
+        "marked_keys_each_inner_A": 1728,
+        "complete_swap_key_bijection": true,
+        "mismatches": 0
+      },
+      "SingleCover": {
+        "status": "PASS",
+        "restricted_Bmaps": 84,
+        "marked_Btriples": 1728,
+        "marked_blocks_exhausted": 1728,
+        "Bfamilies_visited": 6168960,
+        "unsuccessful_families": 6168960,
+        "found_ABC_family": false,
+        "exhausted_catalogue": true,
+        "complete_flag": true,
+        "direct_ABCprefix_checks": 0
+      },
+      "IndependentColour": {
+        "status": "PASS",
+        "restricted_Bmaps": 84,
+        "marked_Btriples": 1728,
+        "marked_blocks_exhausted": 1728,
+        "Bfamilies_visited": 6168960,
+        "found_ABC_family": false,
+        "exhausted_catalogue": true,
+        "complete_flag": true,
+        "explicit_class_capacity_pruning": false,
+        "direct_ABCprefix_checks": 0
+      },
+      "VerifyTailCRT": {
+        "status": "PASS",
+        "tail_rows": 89,
+        "tail_vertices": 829440,
+        "literal_tail_collisions": 0,
+        "literal_tail_empty": 0,
+        "arithmetic_executed": true,
+        "unit_positions": 178,
+        "unit_step_classes": 1658880,
+        "exact_gcd_calls": 147640320,
+        "arithmetic_collisions": 0,
+        "arithmetic_empty": 0
+      },
+      "VerifyAuxiliaryJ62": {
+        "status": "PASS",
+        "rows": 62,
+        "ALL_secrets": 207360,
+        "ALL_independent_scalar_bits": 12856320,
+        "collisions": 0,
+        "empty": 0,
+        "improved_W8_bound": false
+      }
+    },
+    "status": "PASS"
+  },
+  "pdf_sha256_at_full_replay": "55babe8c91bdf620b28efd47a74d1b0687448b1534e0aedad1ce2e64f1eea6f8",
+  "final_pdf_sha256": "967a2afc8ff640e3eeebd030796e7a9e28c6745858413919ccd719cf9c8538c3",
+  "final_pdf_tables_compared": 5
+}
