@@ -1,7 +1,7 @@
 {
   "manuscript_version": "0.2",
   "repository": "https://github.com/mirceag70/WhlClq",
-  "audited_pdf_sha256": "967a2afc8ff640e3eeebd030796e7a9e28c6745858413919ccd719cf9c8538c3",
+  "audited_pdf_sha256": "68b306cc0d4cfdc8344cd984a9361285538fd99978fdfa2fac64daae5c01ea3b",
   "sha256": {
     ".gitattributes": "db30dbee9c935ff7ed0b90057c6403b47b4054c81c63d62ac44208cc10b6facf",
     ".gitignore": "fab5029f5012fb7fdc94692e2784c1bebba9672847b2277b67efa5112c6b734d",
@@ -16,7 +16,7 @@
     "data/two_double_catalogue.csv": "a3100b28ef1fde68a0938e0c701a208e70fed39136c3019b036cae0e598adb8b",
     "data/w7_crt_positions.csv": "566d473fe6e351f8a380d96255a0b2b17999c94faabec17cd18331cc4dde56c2",
     "data/w8.csv": "8ec5c177645fe6dadea2f1c93a3bdc3d3e2f1f94919ad9ea7c8ff90e0897ab5d",
-    "local_replay.json": "054b9739e35c78f0bdad6003666bed353f0a04cb8bc1acd0e93c448e6a6485f2",
+    "local_replay.json": "9020439795127b8c242e2328696f835b36479ce7dfbc4ea1eee9edcfaec4fdf9",
     "native/construction/VerifyAuxiliaryJ62.cpp": "5b329e0e3b3c2d4e60e80130447bf1dd482021ea776bc59887035c197e39217c",
     "native/construction/VerifyTailCRT.cpp": "f1f0c7b925de0546b78071d3928c38a6c7b0c668747d439221033d8ba8f4a7ff",
     "native/one_double/IndependentColour.cpp": "1016b94fa78cfa6ab2e1da8a3d9057cfeba00e59d7498fe7ea091e218f49d362",

@@ -168,7 +168,7 @@
     },
     "status": "PASS"
   },
-  "pdf_sha256_at_full_replay": "55babe8c91bdf620b28efd47a74d1b0687448b1534e0aedad1ce2e64f1eea6f8",
-  "final_pdf_sha256": "967a2afc8ff640e3eeebd030796e7a9e28c6745858413919ccd719cf9c8538c3",
+  "pdf_sha256_at_full_replay": "68b306cc0d4cfdc8344cd984a9361285538fd99978fdfa2fac64daae5c01ea3b",
+  "final_pdf_sha256": "68b306cc0d4cfdc8344cd984a9361285538fd99978fdfa2fac64daae5c01ea3b",
   "final_pdf_tables_compared": 5
 }
