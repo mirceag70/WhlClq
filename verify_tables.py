@@ -118,6 +118,18 @@ def blind_sets(rows):
     return groups, blind
 
 
+def verify_t17(tetra):
+    quartet = rows_from("t17_quartet.csv")
+    require(len(quartet) == 4 and all(row[-1] == 17 for row in quartet),
+            "Incorrect T17 extension class")
+    require(all(len({row[axis] for row in quartet}) == 4 for axis in range(4)),
+            "T17 extension class repeats a coordinate")
+    full, partial, equal_pairs = local_signatures(tetra + quartet, (*W7[:-1], 17))
+    require((full, partial, equal_pairs) == (48960, 72072, 1665),
+            "Incorrect T17 signatures")
+    return {"signatures": full, "partial_assignments": partial, "equal_pairs": equal_pairs}
+
+
 def verify():
     initial = rows_from("q16.csv")
     extensions = rows_from("q17_to_q20.csv")
@@ -148,6 +160,7 @@ def verify():
         "Q16_to_Q50_partial_assignments": partial,
         "Q16_CRT": unit_responses(initial, rows_from("w7_crt_positions.csv")),
         "T16_CRT": unit_responses(tetra),
+        "T17": verify_t17(tetra),
         "W8_signatures": count_signatures(rows_from("w8.csv"), W8),
         "projection_signatures": count_signatures(rows_from("projection62.csv"), W8[1:]),
     }

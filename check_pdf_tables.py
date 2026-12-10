@@ -1,4 +1,4 @@
-"""Compare the five construction tables in the published PDF with the CSVs."""
+"""Compare the construction tables in a WhlClq paper with the CSVs."""
 
 import argparse
 from pathlib import Path
@@ -7,6 +7,9 @@ import shutil
 import subprocess
 
 from verify_tables import require, rows_from
+
+
+EDITIONS = ("combined", "ejc", "w8")
 
 
 def projected_table(text, caption, width, row_count):
@@ -54,8 +57,7 @@ def extract_layout(pdf):
     return "\n".join(lines)
 
 
-def check(pdf):
-    text = extract_layout(pdf)
+def check_seed_tables(text):
     row_pattern = r"\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)"
     w7 = []
     for line in text.splitlines():
@@ -66,15 +68,34 @@ def check(pdf):
             if len(rows) in (3, 4):
                 w7.extend((*map(int, row), group) for row in rows)
     require(w7 == rows_from("q16.csv") + rows_from("q17_to_q20.csv")
-            + rows_from("q21_to_q50.csv"), "Tables 3, 4 or 5 disagree with the CSVs")
-    require(projected_table(text, "Table 8:", 6, 89) == rows_from("w8.csv"),
-            "Table 8 disagrees with the CSV")
-    require(projected_table(text, "Table 9:", 5, 62) == rows_from("projection62.csv"),
-            "Table 9 disagrees with the CSV")
-    return 5
+            + rows_from("q21_to_q50.csv"), "The three seed tables disagree with the CSVs")
+
+
+def check(pdf, edition="combined"):
+    require(edition in EDITIONS, f"Unknown paper edition: {edition}")
+    text = extract_layout(pdf)
+    if edition != "w8":
+        check_seed_tables(text)
+    if edition == "ejc":
+        return 3
+
+    tables = ((1, 2) if edition == "w8" else (8, 9))
+    for number, name, width, count in zip(
+        tables, ("w8.csv", "projection62.csv"), (6, 5), (89, 62)
+    ):
+        caption = f"Table {number}:"
+        expected = rows_from(name)
+        if edition == "w8":
+            expected.sort(key=lambda row: (row[-1], row[:-1]))
+        require(projected_table(text, caption, width, count) == expected,
+                f"{caption} disagrees with {name}")
+    return 2 if edition == "w8" else 5
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paper", type=Path)
-    print(f"{check(parser.parse_args().paper)} printed tables match.")
+    parser.add_argument("pdf", type=Path)
+    parser.add_argument("--paper", choices=EDITIONS, default="combined",
+                        help="PDF layout, default: earlier combined preprint")
+    args = parser.parse_args()
+    print(f"{check(args.pdf, args.paper)} printed tables match.")

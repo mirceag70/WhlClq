@@ -12,7 +12,7 @@ import shutil
 import signal
 import subprocess
 
-from check_pdf_tables import check as compare_pdf
+from check_pdf_tables import EDITIONS, check as compare_pdf
 from verify_tables import DATA, ROOT, blind_sets, require, rows_from, verify
 
 
@@ -164,16 +164,22 @@ def main():
     parser.add_argument("--out", type=Path, help="New directory for all run output")
     parser.add_argument("--cc", default=os.environ.get("CC"), help="C compiler executable")
     parser.add_argument("--cxx", default=os.environ.get("CXX"), help="C++ compiler executable")
-    parser.add_argument("--pdf", type=Path, help="Also compare the five tables in this PDF")
+    parser.add_argument("--pdf", type=Path, help="Also compare the tables in this PDF")
+    parser.add_argument("--paper", choices=EDITIONS,
+                        help="PDF layout, default: earlier combined preprint")
     parser.add_argument("--tables-only", action="store_true", help="Run the Python checks only")
     args = parser.parse_args()
+    if args.paper and not args.pdf:
+        parser.error("--paper requires --pdf")
     verify_manifest()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out = (args.out or ROOT / "reproduction_runs" / stamp).resolve()
     out.mkdir(parents=True, exist_ok=False)
     report = {"tables": verify()}
     if args.pdf:
-        report["printed_tables_checked"] = compare_pdf(args.pdf)
+        edition = args.paper or "combined"
+        report["printed_tables_checked"] = compare_pdf(args.pdf, edition)
+        report["pdf_edition"] = edition
     print(json.dumps(report, indent=2), flush=True)
     if not args.tables_only:
         cpp_names = ("cl", "c++", "g++", "clang++") if os.name == "nt" else ("c++", "g++", "clang++")

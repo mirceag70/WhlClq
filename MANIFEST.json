@@ -5,13 +5,15 @@
   "sha256": {
     ".gitattributes": "db30dbee9c935ff7ed0b90057c6403b47b4054c81c63d62ac44208cc10b6facf",
     ".gitignore": "fab5029f5012fb7fdc94692e2784c1bebba9672847b2277b67efa5112c6b734d",
-    "check_pdf_tables.py": "07741feeb241f102f953f2aa5dc311b721454a0ee44fb8d01a2318b0258518f9",
+    "README.md": "e1086a0c6a6b41e0c59d2936e6498be116c9ca7ba902c344d68741a9ef42845d",
+    "check_pdf_tables.py": "acdc197b79a7f2ade940eca5fdec767961e3bf580c34908e0fcdecbbf50b9689",
     "data/expected_native.json": "c7c1af65a708153308bef3944e906f6cca5f158cdf9eb998916b9db471b287cf",
     "data/projection62.csv": "526ea646e0935ef262a1c3c537adf33395697f234a0b6d10ab9e11b5dd8b1540",
     "data/q16.csv": "a1b990122760d260173215f8d1e357918b978bad74ea3e3cd1cc7e785d1c4904",
     "data/q17_to_q20.csv": "6c1f018cf4eedb26b129fd68e5f969681d0ca201d6c1799c67468aa9fd0a8b9b",
     "data/q21_to_q50.csv": "8813e6f1806e2b876a2c830af23c3036f4b7fc5328080d773cab26c96df2d798",
     "data/t16.csv": "a3d79d30c78ec58929d4604b777a1a0f5b5c1ef14824e1023649558841077560",
+    "data/t17_quartet.csv": "8860e55761d565ddec7d2c1504b38a70ac1a45f9361e7000d516947f9c8f5501",
     "data/three_mark_catalogue.csv": "c6dbe02618352e6cf025ff4556de6174328c394c9a1a24a4ca2b6f3b4146627e",
     "data/two_double_catalogue.csv": "a3100b28ef1fde68a0938e0c701a208e70fed39136c3019b036cae0e598adb8b",
     "data/w7_crt_positions.csv": "566d473fe6e351f8a380d96255a0b2b17999c94faabec17cd18331cc4dde56c2",
@@ -31,8 +33,59 @@
     "native/two_doubles/DoubleOwners.cpp": "af4ffa42e3565eb1e048051d796fdfc757f81e1d3989be2a4c83a3ce7be1aad7",
     "native/two_doubles/IndependentCores_v2.cpp": "23f1c77e3661a9deb08829988322d457d580dd48536b6681d0c081c7dfc53853",
     "native/two_doubles/OwnerCores.cpp": "2781112048cc28458de618f1262ecbaf7e69331901502fcda8b36ddb627ad634",
-    "README.md": "891d859e5d257656a2ba5714bba8af7da68037c86a59c4fdc5e8d7355bf6ab9f",
-    "reproduce.py": "d3667bc85ff2c559005cee9af2d81c84ddeafa208f8da9151f9f3e20e0a79b36",
-    "verify_tables.py": "4ec9f53ca86f5740eb0417f7f2c464c425e6d4f01ab8a31cdd6bfcc14584b7d4"
+    "reproduce.py": "c7c1cec41dbf30bdb4767e6a7c2ff039847a3538ed4b13755125bff18d811ae8",
+    "verify_tables.py": "96ded68f403eabf47cc244656ccb95971b5b16cc1a8c02c6fa66d9cb29c76223"
+  },
+  "historical_replay": {
+    "version": "0.2",
+    "paper_option": "combined",
+    "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+    "pages": 30,
+    "sha256": "68b306cc0d4cfdc8344cd984a9361285538fd99978fdfa2fac64daae5c01ea3b",
+    "md5": "7a7aeb62e34f088d02929c012c3cceba",
+    "evidence": "local_replay.json",
+    "commit": "65d1ce63707a1f0949f65206dff133e355c38ce2"
+  },
+  "papers": {
+    "main": {
+      "title": "Static Wheels and Step Identification: Optimal Sets and Rigidity in Clique Products",
+      "zenodo_preprint": {
+        "version": "0.3",
+        "paper_option": "combined",
+        "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+        "pages": 30,
+        "sha256": "dcb940e4ec6add54dfff2699bbb7203c82f502baa732d939c5f7c673ca40891b",
+        "md5": "c34a14e2f4a85ddedd277513c2cf77e4",
+        "doi": "10.5281/zenodo.25026839"
+      },
+      "cross_cited_journal_draft": {
+        "version": "0.4",
+        "paper_option": "ejc",
+        "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+        "pages": 19,
+        "sha256": "63304b19d51eca8d16757e3a1ec6f70501cd03ac469d2baff67d0df2421a5209",
+        "md5": "4c62a947c84283b06049b6c8350ca86a"
+      }
+    },
+    "companion": {
+      "title": "Step Identification for the Eight-Prime Wheel",
+      "zenodo_preprint": {
+        "version": "0.2",
+        "paper_option": "w8",
+        "file": "Step_Identification_Eight_Prime_Wheel.pdf",
+        "pages": 27,
+        "sha256": "6407a0c2e03e399bac7660bf66f74817168185e170455c604218d16092dcc55d",
+        "md5": "6472412bdf3f7096e67297d81cdf72a8",
+        "doi": "10.5281/zenodo.25050626"
+      },
+      "cross_cited_draft": {
+        "version": "0.2",
+        "paper_option": "w8",
+        "file": "Step_Identification_Eight_Prime_Wheel.pdf",
+        "pages": 27,
+        "sha256": "3ba72283900acedfc97a5136d69502e5913323d1a972286169ef48dbcca46607",
+        "md5": "4a0888df53503f757c837188f95ec5cb"
+      }
+    }
   }
 }
