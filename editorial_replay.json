@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "verified_utc": "2026-12-11T10:06:10.659820+00:00",
+  "pdf_sha256": {
+    "ejc": "30f85948176ebd074248400b54bf0d552ae20410f009ec29b350076fb35233a9",
+    "w8": "fc4c5756b8bc22caba554b9e5edbf79e6ec7e242992dbef3547a56b2bef959e3"
+  },
+  "ejc_python_replay": {
+    "tables": {
+      "Q16_to_Q50_signatures": 3326400,
+      "Q16_to_Q50_partial_assignments": 4764760,
+      "Q16_CRT": 92160,
+      "T16_CRT": 92160,
+      "T17": {
+        "signatures": 48960,
+        "partial_assignments": 72072,
+        "equal_pairs": 1665
+      },
+      "W8_signatures": 829440,
+      "projection_signatures": 207360
+    },
+    "quintet_shapes": {
+      "labelled_equality_patterns": 137904,
+      "prefixes_per_pattern": 240,
+      "footprint_ten_without_complete_prefix": 120,
+      "type_X": 60,
+      "type_Y": 60,
+      "footprint_ten_with_complete_prefix": 30,
+      "footprint_eleven_without_complete_prefix": 0
+    },
+    "printed_tables_checked": 3,
+    "pdf_edition": "ejc",
+    "status": "PASS"
+  },
+  "w8_printed_tables_checked": 2
+}

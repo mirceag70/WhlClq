@@ -13,7 +13,7 @@ Use Python 3.10 or later, a C11 compiler and a C++20 compiler. The checks use th
 
     python reproduce.py
 
-The program verifies the input hashes and writes a new directory under reproduction_runs. It checks all inputs in series and writes result.json only after the requested checks succeed. The option --tables-only runs the construction checks in Python. Use --out with a new directory to keep the reports elsewhere.
+The program verifies the input hashes and writes a new directory under reproduction_runs. It checks all inputs in series and writes result.json only after the requested checks succeed. The option --tables-only runs the construction and shape checks in Python. Use --out with a new directory to keep the reports elsewhere.
 
 To compare data with a PDF, install Poppler's pdftotext on PATH or make PyMuPDF available to Python. Choose the option for the PDF you have.
 
@@ -33,9 +33,12 @@ The combined layout checks the five tables in the earlier manuscript. The journa
 | Two internal C doubles | `native/two_doubles` contains the owner catalogue, independent key audit and two extension algorithms. `DoubleOwners` writes the 139-key catalogue checked by the other programs. |
 | One internal C double | `native/one_double` contains the normalization audit, clique-cover search and vertex-colouring search. Each search completes all 6,168,960 normalized families. The searches share the symbolic normalization and conflict criteria. |
 | W(8) and the five-factor projection | `w8.csv` and `projection62.csv` give the 89-row and 62-row witnesses. There are 829,440 and 207,360 signatures respectively. The C++ checks also verify the W(8) arithmetic lift on 1,658,880 unit steps. |
+| W(8) quintet shapes, Appendix F.1 | `python verify_quintet_shapes.py` enumerates 137,904 equality patterns and tests all 240 ABC prefixes per pattern. It compares the complete sets of patterns with the stated types. At footprint size ten, 120 have no complete prefix, split equally between X and Y, and 30 have a complete prefix. Every footprint of size eleven has a complete prefix. |
 
 Expected counters are in `data/expected_native.json`. The existence of an 84-row separator for W(8) remains open. The replay verifies the finite claims stated in the papers.
 
 ## Document versions and provenance
 
 `MANIFEST.json` records SHA-256 digests for the supplied files and identifies the PDF editions. The published DOI records and the revised PDFs are listed separately. `local_replay.json` records the complete Windows replay for the earlier combined manuscript 0.2, including its five printed tables. The original C and C++ checker sources, their inputs and that replay receipt are preserved at [commit `65d1ce6`](https://github.com/mirceag70/WhlClq/tree/65d1ce63707a1f0949f65206dff133e355c38ce2).
+
+`editorial_replay.json` records the targeted Windows replay for the corrected E-JC PDF and the final W(8) 0.3 PDF. It covers the Python certificates, the quintet classification and the printed tables in both PDFs.

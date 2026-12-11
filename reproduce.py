@@ -13,6 +13,7 @@ import signal
 import subprocess
 
 from check_pdf_tables import EDITIONS, check as compare_pdf
+from verify_quintet_shapes import verify_quintet_shapes
 from verify_tables import DATA, ROOT, blind_sets, require, rows_from, verify
 
 
@@ -175,7 +176,7 @@ def main():
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out = (args.out or ROOT / "reproduction_runs" / stamp).resolve()
     out.mkdir(parents=True, exist_ok=False)
-    report = {"tables": verify()}
+    report = {"tables": verify(), "quintet_shapes": verify_quintet_shapes()}
     if args.pdf:
         edition = args.paper or "combined"
         report["printed_tables_checked"] = compare_pdf(args.pdf, edition)

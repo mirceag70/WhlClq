@@ -5,7 +5,7 @@
   "sha256": {
     ".gitattributes": "db30dbee9c935ff7ed0b90057c6403b47b4054c81c63d62ac44208cc10b6facf",
     ".gitignore": "fab5029f5012fb7fdc94692e2784c1bebba9672847b2277b67efa5112c6b734d",
-    "README.md": "e1086a0c6a6b41e0c59d2936e6498be116c9ca7ba902c344d68741a9ef42845d",
+    "README.md": "431c2e400d8263e9e472b041f8f4574843c88e823bbf3cdb83c6733de9c158c2",
     "check_pdf_tables.py": "acdc197b79a7f2ade940eca5fdec767961e3bf580c34908e0fcdecbbf50b9689",
     "data/expected_native.json": "c7c1af65a708153308bef3944e906f6cca5f158cdf9eb998916b9db471b287cf",
     "data/projection62.csv": "526ea646e0935ef262a1c3c537adf33395697f234a0b6d10ab9e11b5dd8b1540",
@@ -18,6 +18,7 @@
     "data/two_double_catalogue.csv": "a3100b28ef1fde68a0938e0c701a208e70fed39136c3019b036cae0e598adb8b",
     "data/w7_crt_positions.csv": "566d473fe6e351f8a380d96255a0b2b17999c94faabec17cd18331cc4dde56c2",
     "data/w8.csv": "8ec5c177645fe6dadea2f1c93a3bdc3d3e2f1f94919ad9ea7c8ff90e0897ab5d",
+    "editorial_replay.json": "eac0e1ab242bdfa767b16545fdcbeb98bfa91d01652e6d7419202ff09da479d0",
     "local_replay.json": "9020439795127b8c242e2328696f835b36479ce7dfbc4ea1eee9edcfaec4fdf9",
     "native/construction/VerifyAuxiliaryJ62.cpp": "5b329e0e3b3c2d4e60e80130447bf1dd482021ea776bc59887035c197e39217c",
     "native/construction/VerifyTailCRT.cpp": "f1f0c7b925de0546b78071d3928c38a6c7b0c668747d439221033d8ba8f4a7ff",
@@ -33,7 +34,8 @@
     "native/two_doubles/DoubleOwners.cpp": "af4ffa42e3565eb1e048051d796fdfc757f81e1d3989be2a4c83a3ce7be1aad7",
     "native/two_doubles/IndependentCores_v2.cpp": "23f1c77e3661a9deb08829988322d457d580dd48536b6681d0c081c7dfc53853",
     "native/two_doubles/OwnerCores.cpp": "2781112048cc28458de618f1262ecbaf7e69331901502fcda8b36ddb627ad634",
-    "reproduce.py": "c7c1cec41dbf30bdb4767e6a7c2ff039847a3538ed4b13755125bff18d811ae8",
+    "reproduce.py": "fa7ef891b3818d7afff580e0272b55716707c0120e05d8af51096a7b7d3d6281",
+    "verify_quintet_shapes.py": "c12b15b976357de3a1959bf4543bb8712a8e015ffc933c454b0792fccb5b433a",
     "verify_tables.py": "96ded68f403eabf47cc244656ccb95971b5b16cc1a8c02c6fa66d9cb29c76223"
   },
   "historical_replay": {
@@ -65,6 +67,15 @@
         "pages": 19,
         "sha256": "63304b19d51eca8d16757e3a1ec6f70501cd03ac469d2baff67d0df2421a5209",
         "md5": "4c62a947c84283b06049b6c8350ca86a"
+      },
+      "workspace_copy": {
+        "version": "0.4",
+        "paper_option": "ejc",
+        "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+        "pages": 19,
+        "sha256": "30f85948176ebd074248400b54bf0d552ae20410f009ec29b350076fb35233a9",
+        "md5": "f4a05736732f781036128f6d24da9931",
+        "editorial_revision_of": "63304b19d51eca8d16757e3a1ec6f70501cd03ac469d2baff67d0df2421a5209"
       }
     },
     "companion": {
@@ -79,12 +90,12 @@
         "doi": "10.5281/zenodo.25050626"
       },
       "cross_cited_draft": {
-        "version": "0.2",
+        "version": "0.3",
         "paper_option": "w8",
         "file": "Step_Identification_Eight_Prime_Wheel.pdf",
         "pages": 27,
-        "sha256": "3ba72283900acedfc97a5136d69502e5913323d1a972286169ef48dbcca46607",
-        "md5": "4a0888df53503f757c837188f95ec5cb"
+        "sha256": "fc4c5756b8bc22caba554b9e5edbf79e6ec7e242992dbef3547a56b2bef959e3",
+        "md5": "7517d64cf05da86219a6954df2dd16eb"
       }
     }
   }
