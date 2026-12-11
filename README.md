@@ -41,4 +41,12 @@ Expected counters are in `data/expected_native.json`. The existence of an 84-row
 
 `MANIFEST.json` records SHA-256 digests for the supplied files and identifies the PDF editions. The published DOI records and the revised PDFs are listed separately. `local_replay.json` records the complete Windows replay for the earlier combined manuscript 0.2, including its five printed tables. The original C and C++ checker sources, their inputs and that replay receipt are preserved at [commit `65d1ce6`](https://github.com/mirceag70/WhlClq/tree/65d1ce63707a1f0949f65206dff133e355c38ce2).
 
-`editorial_replay.json` records the targeted Windows replay for the corrected E-JC PDF and the final W(8) 0.3 PDF. It covers the Python certificates, the quintet classification and the printed tables in both PDFs.
+`editorial_replay.json` records the targeted Windows replay for the E-JC and W(8) PDFs reviewed before the external report. It covers the Python certificates, the quintet classification and the printed tables in both PDFs.
+
+`review_revision_replay.json` identifies the PDFs revised after that report. It records a fresh comparison of all five printed tables, the small-alphabet footprint checks, and the 192-row mixed construction from the tetrahedral extension and Q33. The cited verification code and data are from [WhlClq v2](https://github.com/mirceag70/WhlClq/tree/8c72fee017e33a15d45c3e59939fc57309f4a2df).
+
+## Expanded clique-product family
+
+Run `python verify_varied_seeds.py` from this directory. The script uses the Python standard library. It checks all fifteen partitions of the marked tetrahedral colours, the two additional starting sets, each of the sixty extensions in `data/varied`, and one mixed two-block example.
+
+`expanded_submission_replay.json` identifies the revised paper and the available companion PDF. `editorial_replay.json` and `review_revision_replay.json` record earlier document revisions. The original code and data remain pinned to the WhlClq v2 commit cited in the paper.

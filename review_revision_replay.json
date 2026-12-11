@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-11T10:43:14.445761+00:00",
+  "verification_code_commit": "8c72fee017e33a15d45c3e59939fc57309f4a2df",
+  "pdfs": {
+    "ejc": {
+      "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+      "sha256": "3489c966f8e5bbcb348a2d4ea3f9023158442d83f2cfb6a1189ecc5c69469bb9",
+      "printed_tables_checked": 3,
+      "removed_printed_version_from_sha256": "4a707812b6dfffbdaeffce0586f62f04a9ef56c7402bd49cc6b9e12f79d49c81",
+      "changed_rendered_pages": [
+        1
+      ],
+      "normalized_body_text_equal": true,
+      "final_referee_edit": {
+        "previous_pdf_sha256": "4190dfb02e389eefb7b7cc6b52146a6f4faf0a4b1791cd1ec31deddcd03f07ea",
+        "changed_rendered_pages": [
+          13
+        ],
+        "source": "infinite_family.tex",
+        "printed_tables_checked": 3
+      }
+    },
+    "w8": {
+      "file": "Step_Identification_Eight_Prime_Wheel.pdf",
+      "sha256": "07b2065b9d50cc74fc4435cf1a8e5679ca94d483c2361ccc6b1e5344d49bbb5b",
+      "printed_tables_checked": 2,
+      "removed_printed_version_from_sha256": "1d94c4c0c89f254ee787786ea8d8a9edb606206c6d1fed195eb28eb4f8ec9108",
+      "changed_rendered_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "normalized_body_text_equal": true,
+      "typography_correction_of": "63ac9286fea35d86f561477c94b51b2d3867992ba3fca18d52343061384a407f",
+      "post_audit_hyperlink_correction": {
+        "audited_pdf_sha256": "fd8dfc7b5635d25027e9f72cba4332bfb56a2b28596b9421ad4b550c3a29d9d9",
+        "identical_text_and_rendered_pages": 28,
+        "source_page": 10,
+        "printable_text": "Appendix F.1",
+        "target_page": 20,
+        "previous_destination": "proposition.F.1",
+        "current_destination": "subsection.F.1",
+        "previous_y": 219.68,
+        "current_y": 138.25,
+        "heading_y": 140.76
+      },
+      "final_referee_edit": {
+        "previous_pdf_sha256": "99488a579efafdfcdedfe7e7a5b29fcb61cc0d7c1ba22efb5123b001cf44edc1",
+        "changed_rendered_pages": [
+          22
+        ],
+        "source": "research/w8_zenodo/completion_methods.tex",
+        "printed_tables_checked": 2
+      }
+    }
+  },
+  "additional_checks": {
+    "quartet_footprints": {
+      "4": {
+        "patterns": 2744,
+        "minimum_footprint": 22,
+        "symbolic_lower_bound": 20
+      },
+      "5": {
+        "patterns": 2744,
+        "minimum_footprint": 24,
+        "symbolic_lower_bound": 24
+      }
+    },
+    "flipped_T17_plus_Q33": {
+      "rows": 192,
+      "distinct_nonempty_signatures": 1161600
+    }
+  },
+  "preserved_replay_sha256": "eac0e1ab242bdfa767b16545fdcbeb98bfa91d01652e6d7419202ff09da479d0"
+}
