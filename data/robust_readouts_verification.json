@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "faulty_states": 24576,
+  "healthy_states": 1,
+  "pairs": 302002176,
+  "lengths": [90, 114],
+  "minimum_distances": [2, 3],
+  "minimum_distances_to_healthy": [38, 46],
+  "minimum_positive_answers": [27, 37]
+}

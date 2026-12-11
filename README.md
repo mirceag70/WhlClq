@@ -2,8 +2,10 @@
 
 WhlClq is the shared source and data repository for two papers by Mircea Ghidarcea.
 
-- [*Static Wheels and Step Identification: Optimal Sets and Rigidity in Clique Products*](https://doi.org/10.5281/zenodo.25026839). The paper proves bounds and equality structure for open-neighborhood separation in direct products of cliques. For the seven-prime wheel, exactly 120 fixed binary probes identify an unknown unit step. The DOI points to the earlier combined preprint.
-- [*Step Identification for the Eight-Prime Wheel*](https://doi.org/10.5281/zenodo.25050626). The companion note proves the interval 168–178 and obtains the exact separating number 62 on a related five-factor product. The DOI identifies the first deposited version of the companion.
+- *Open-Neighborhood Separation in Direct Products of Cliques*. The paper proves bounds and equality structure for open-neighborhood separation in direct products of cliques. For the seven-prime wheel, exactly 120 fixed binary probes identify an unknown unit step. Its preprint is registered as [*Static Wheels and Step Identification: Optimal Sets and Rigidity in Clique Products*](https://doi.org/10.5281/zenodo.23636467).
+- [*Step Identification for the Eight-Prime Wheel*](https://doi.org/10.5281/zenodo.25050625). The technical note proves the interval 168–178 and obtains the exact separating number 62 on a related five-factor product.
+
+The main preprint's concept DOI identifies the collection of versions. The [earlier combined preprint](https://doi.org/10.5281/zenodo.25026839) has its own version DOI, used in the README of the pinned public commit.
 
 The papers state the proofs and explain where the finite checks enter. The data and programs below verify the constructions and the completed finite exclusions.
 
@@ -21,7 +23,7 @@ To compare data with a PDF, install Poppler's pdftotext on PATH or make PyMuPDF 
     python check_pdf_tables.py --paper ejc "path/to/journal-manuscript.pdf"
     python check_pdf_tables.py --paper w8 "path/to/eight-prime-wheel.pdf"
 
-The combined layout checks the five tables in the earlier manuscript. The journal layout checks the three seed tables. The companion layout checks the two tables giving the W(8) and projection witnesses. Each comparison reads the printed rows in their layout order. To run it as part of the replay, pass `--pdf` and the same `--paper` option to `reproduce.py`. The default PDF layout is `combined`.
+The combined layout checks the five tables in the earlier manuscript. The journal layout checks the three original seed tables and, in the current paper, the 60-row seed for the five-component readout and its two augmentation groups. The note layout checks the two tables giving the W(8) and projection witnesses. To run the comparison as part of the replay, pass `--pdf` and the same `--paper` option to `reproduce.py`. The default PDF layout is `combined`.
 
 ## Data and verification domains
 
@@ -49,4 +51,30 @@ Expected counters are in `data/expected_native.json`. The existence of an 84-row
 
 Run `python verify_varied_seeds.py` from this directory. The script uses the Python standard library. It checks all fifteen partitions of the marked tetrahedral colours, the two additional starting sets, each of the sixty extensions in `data/varied`, and one mixed two-block example.
 
-`expanded_submission_replay.json` identifies the revised paper and the available companion PDF. `editorial_replay.json` and `review_revision_replay.json` record earlier document revisions. The original code and data remain pinned to the WhlClq v2 commit cited in the paper.
+The varied seeds and extension chains are public at [commit `c06860a`](https://github.com/mirceag70/WhlClq/commit/c06860ada999cc69f467d9556354667b69eb9716). `data/varied/q20_split_moves.json` pairs the eight original rows with the corresponding rows after splitting the two classes. Table 4 gives the intervals certified by the supplied chains.
+
+## Readouts with one missing or incorrect bit
+
+`data/varied/seed_c8_d8_n16.csv` supplies the 60 base tests. Append the 30 group-2 rows in `data/robust_readouts_augmentations.csv` for the one-erasure schedule, then the 24 group-3 rows for the one-error schedule. The response is 1 exactly when a state differs from the test in every coordinate. The healthy state has the all-ones response. The verifier forms every signature from these rules and compares every unordered pair, including pairs with the healthy state.
+
+The readout CSVs use LF line endings.
+
+On Linux or macOS, compile and run from this directory.
+
+```sh
+c++ -O3 -std=c++20 native/readouts/verify_robust_readouts.cpp -o verify_robust_readouts
+./verify_robust_readouts data/varied/seed_c8_d8_n16.csv data/robust_readouts_augmentations.csv
+```
+
+On Windows, use an x64 Visual Studio Developer PowerShell.
+
+```powershell
+cl /EHsc /O2 /std:c++20 /Fe:verify_robust_readouts.exe native/readouts/verify_robust_readouts.cpp
+.\verify_robust_readouts.exe data/varied/seed_c8_d8_n16.csv data/robust_readouts_augmentations.csv
+```
+
+The expected report is in `data/robust_readouts_verification.json`. The separate program `native/readouts/search_robust_readouts.cpp` records how the two augmentation groups were found. Compile it in the same manner and pass the base CSV and a new output CSV path.
+
+## Earlier PDF checks
+
+`local_replay.json`, `editorial_replay.json`, `review_revision_replay.json` and `expanded_submission_replay.json` record checks of earlier PDF editions. For a newer PDF, pass its path to `check_pdf_tables.py` with the matching `--paper` option. The tables and verifier sources are tracked directly here.
