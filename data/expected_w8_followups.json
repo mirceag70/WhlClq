@@ -1,0 +1,82 @@
+{
+  "verify_a4": {
+    "quartet_prototypes": 384,
+    "packed_cores": 16,
+    "K24_cores": 8,
+    "matching_complement_cores": 8,
+    "packed_singleton_cycles": 1152,
+    "abc_frames": 870912,
+    "abc_frames_at_least_three_left": 870912,
+    "abcd_tables_at_least_two_left": 52224,
+    "pair_compatible_by_E_extra_action": [
+      8064,
+      9216,
+      0
+    ],
+    "E_footprint_sum_minimum": 276,
+    "E_footprint_sum_maximum": 768,
+    "E_main_footprint_minimum": 16,
+    "E_extra_footprint_minimum": 0,
+    "tables_with_disjoint_E_footprints": 0,
+    "printed_witness_available": true
+  },
+  "verify_witness": {
+    "rows": 84,
+    "F_prefixes_checked": 46080,
+    "minimum_live_F_classes": 17,
+    "E_footprint_sum": 504,
+    "E_footprints": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      78,
+      78,
+      78,
+      78
+    ],
+    "colliding_vertices": [
+      [
+        0,
+        0,
+        0,
+        4,
+        4,
+        11
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        14,
+        11
+      ]
+    ],
+    "shared_signature_size": 42
+  },
+  "check_reduced_w8": {
+    "rows": 83,
+    "vertices": 783360,
+    "distinct_signatures": 783177,
+    "shared_signatures": 181,
+    "empty_signatures": 0,
+    "largest_multiplicity": 3,
+    "colliding_vertex_pairs": 185,
+    "groups_by_multiplicity": [
+      0,
+      782996,
+      179,
+      2
+    ],
+    "scalar_mask_comparisons": 783360
+  }
+}

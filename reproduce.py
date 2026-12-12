@@ -160,6 +160,33 @@ def check_eight(work, cc, cxx):
     return actual
 
 
+def check_w8_followups(work, cxx):
+    work.mkdir()
+    expected = json.loads((DATA / "expected_w8_followups.json").read_text(encoding="utf-8"))
+    roots = DATA / "w8_a4_witness_roots.csv"
+    plan = (
+        ("tetrahedral/verify_a4.cpp", ()),
+        ("tetrahedral/verify_witness.cpp", (roots,)),
+        ("construction/check_reduced_w8.cpp", (DATA / "w8.csv",)),
+    )
+    observed = {}
+    for relative, arguments in plan:
+        source = NATIVE / relative
+        directory = work / source.stem
+        directory.mkdir()
+        executable = build(source, directory, None, cxx)
+        text = command([executable, *arguments], directory, "result.log")
+        start = text.find("{")
+        require(start >= 0, f"Missing JSON result from {source.stem}")
+        report = json.loads(text[start:])
+        require(report == expected[source.stem], f"Certificate counters differ for {source.stem}")
+        observed[source.stem] = report
+        print(f"{source.stem}: PASS", flush=True)
+    require(csv_contents(work / "verify_a4/witness_roots.csv") == csv_contents(roots),
+            "The seven tetrahedral witness roots differ")
+    return observed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="New directory for all run output")
@@ -168,7 +195,10 @@ def main():
     parser.add_argument("--pdf", type=Path, help="Also compare the tables in this PDF")
     parser.add_argument("--paper", choices=EDITIONS,
                         help="PDF layout, default: earlier combined preprint")
-    parser.add_argument("--tables-only", action="store_true", help="Run the Python checks only")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--tables-only", action="store_true", help="Run the Python checks only")
+    mode.add_argument("--w8-followups-only", action="store_true",
+                      help="Replay the W(8) tetrahedral exclusion and the 83-row seed diagnostic")
     args = parser.parse_args()
     if args.paper and not args.pdf:
         parser.error("--paper requires --pdf")
@@ -176,7 +206,9 @@ def main():
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     out = (args.out or ROOT / "reproduction_runs" / stamp).resolve()
     out.mkdir(parents=True, exist_ok=False)
-    report = {"tables": verify(), "quintet_shapes": verify_quintet_shapes()}
+    report = {} if args.w8_followups_only else {
+        "tables": verify(), "quintet_shapes": verify_quintet_shapes()
+    }
     if args.pdf:
         edition = args.paper or "combined"
         report["printed_tables_checked"] = compare_pdf(args.pdf, edition)
@@ -186,10 +218,12 @@ def main():
         cpp_names = ("cl", "c++", "g++", "clang++") if os.name == "nt" else ("c++", "g++", "clang++")
         c_names = ("cl", "cc", "gcc", "clang") if os.name == "nt" else ("cc", "gcc", "clang")
         cxx = compiler(args.cxx, cpp_names)
-        cc = compiler(args.cc, c_names)
-        report["terminality"] = check_terminality(out / "terminality", cc, cxx)
-        print("W(7) terminality: PASS", flush=True)
-        report["finite_W8"] = check_eight(out / "w8", cc, cxx)
+        if not args.w8_followups_only:
+            cc = compiler(args.cc, c_names)
+            report["terminality"] = check_terminality(out / "terminality", cc, cxx)
+            print("W(7) terminality: PASS", flush=True)
+            report["finite_W8"] = check_eight(out / "w8", cc, cxx)
+        report["W8_followups"] = check_w8_followups(out / "w8_followups", cxx)
     report["status"] = "PASS"
     (out / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"PASS. Results in {out / 'result.json'}")

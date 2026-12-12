@@ -39,6 +39,28 @@ The combined layout checks the five tables in the earlier manuscript. The journa
 
 Expected counters are in `data/expected_native.json`. The existence of an 84-row separator for W(8) remains open. The replay verifies the finite claims stated in the papers.
 
+## Tetrahedral exclusion and the 83-row seed
+
+Run the C++20 checks for the W(8) revisions with the C++ compiler on PATH.
+
+    python reproduce.py --w8-followups-only
+
+The same checks are part of the full replay. The runner compares all counters with
+`data/expected_w8_followups.json` and compares its generated tetrahedral witness with
+`data/w8_a4_witness_roots.csv`.
+
+- The tetrahedral check covers the action in Proposition E.1. Among the 17,280
+  labeled tables whose last-coordinate classes are pairwise compatible, the
+  minimum fifth-coordinate footprint sum is 276. Global separation requires
+  at most 240.
+- The literal witness check develops the seven printed roots, using their
+  zero-based labels, and tests all 46,080 prefixes for last-coordinate
+  compatibility. It also checks the explicit collision in the full product.
+- The seed check deletes class 17 from `data/w8.csv` and renumbers class 18.
+  It compares scalar and mask signatures at all 783,360 vertices of the
+  reduced product. The resulting 83 rows give 783,177 distinct signatures,
+  of which 181 occur more than once.
+
 ## Document versions and provenance
 
 `MANIFEST.json` records SHA-256 digests for the supplied files and identifies the PDF editions. The published DOI records and the revised PDFs are listed separately. `local_replay.json` records the complete Windows replay for the earlier combined manuscript 0.2, including its five printed tables. The original C and C++ checker sources, their inputs and that replay receipt are preserved at [commit `65d1ce6`](https://github.com/mirceag70/WhlClq/tree/65d1ce63707a1f0949f65206dff133e355c38ce2).
