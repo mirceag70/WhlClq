@@ -61,6 +61,43 @@ The same checks are part of the full replay. The runner compares all counters wi
   reduced product. The resulting 83 rows give 783,177 distinct signatures,
   of which 181 occur more than once.
 
+The 83-row diagnostic accepts both LF and CRLF line endings. Keep the
+original CSV bytes when running the manifest check.
+
+## Cell weights for the three-mark catalogue
+
+The independent review supplied the rational certificates and a small
+counterexample to a universal cell-weight proof. Run the exact checks
+with Python's standard library.
+
+    python verify_w8_cell_weights.py
+    python verify_w8_cell_weight_example.py
+
+The catalogue check is also part of `reproduce.py --w8-followups-only`
+and the full replay. `data/w8_cell_weight_certificates.jsonl` has one
+record per core in `data/three_mark_catalogue.csv`. The verifier
+regenerates the normalized cores and their extension graphs. It checks
+the published keys and counts, the absence of a four-clique, and the
+weight inequalities using integers. It requires no linear solver.
+
+Among the 1,336 cores, 24 admit nonnegative cell weights of total
+strictly below four that give every candidate footprint weight at
+least one. The other 1,312 have a fractional packing of weight at least
+four, with total load at most one per cell. These outcomes concern the
+ABC footprint candidates of Appendix C.1. Four disjoint extensions
+would require an integral packing.
+
+For each record, `B` and `C` list the three quartets in order, with
+entries indexed by `A=0,1,2,3`. `den` is the common denominator.
+A `cover` pair contains the cell index `60*a+10*b+c` and its numerator.
+A `packing` pair contains the candidate index and its numerator.
+Candidates are zero-based in lexicographic `B`, then `C` order after
+the footprint-disjointness filter. Unlisted weights are zero.
+
+The small example checks the eight printed extensions of catalogue
+core 75. Each contributes 24 cells, and no cell belongs to more than two
+of them, so admissible cell weights must sum to at least four.
+
 ## Document versions and provenance
 
 `MANIFEST.json` records SHA-256 digests for the supplied files and identifies the PDF editions. The published DOI records and the revised PDFs are listed separately. `local_replay.json` records the complete Windows replay for the earlier combined manuscript 0.2, including its five printed tables. The original C and C++ checker sources, their inputs and that replay receipt are preserved at [commit `65d1ce6`](https://github.com/mirceag70/WhlClq/tree/65d1ce63707a1f0949f65206dff133e355c38ce2).

@@ -15,6 +15,7 @@ import subprocess
 from check_pdf_tables import EDITIONS, check as compare_pdf
 from verify_quintet_shapes import verify_quintet_shapes
 from verify_tables import DATA, ROOT, blind_sets, require, rows_from, verify
+from verify_w8_cell_weights import verify_cell_weights
 
 
 NATIVE = ROOT / "native"
@@ -198,7 +199,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--tables-only", action="store_true", help="Run the Python checks only")
     mode.add_argument("--w8-followups-only", action="store_true",
-                      help="Replay the W(8) tetrahedral exclusion and the 83-row seed diagnostic")
+                      help="Replay the W(8) follow-ups, including the cell-weight certificates")
     args = parser.parse_args()
     if args.paper and not args.pdf:
         parser.error("--paper requires --pdf")
@@ -224,6 +225,8 @@ def main():
             print("W(7) terminality: PASS", flush=True)
             report["finite_W8"] = check_eight(out / "w8", cc, cxx)
         report["W8_followups"] = check_w8_followups(out / "w8_followups", cxx)
+        report["W8_cell_weights"] = verify_cell_weights()
+        print("W(8) cell weights: PASS", flush=True)
     report["status"] = "PASS"
     (out / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"PASS. Results in {out / 'result.json'}")

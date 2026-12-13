@@ -16,9 +16,15 @@ using Mask = std::array<std::uint64_t, 2>;
 constexpr Point orders{4, 6, 10, 12, 16, 17};
 
 std::vector<Point> read_tail(const char* path) {
-    std::ifstream input(path);
+    std::ifstream input(path, std::ios::binary);
     std::string line;
-    if (!std::getline(input, line) || line != "a,b,c,d,e,f") {
+    if (!std::getline(input, line)) {
+        throw std::runtime_error("Missing table header");
+    }
+    if (!line.empty() && line.back() == '\r') {
+        line.pop_back();
+    }
+    if (line != "a,b,c,d,e,f") {
         throw std::runtime_error("Expected a six-coordinate table");
     }
 
