@@ -15,7 +15,7 @@ Use Python 3.10 or later, a C11 compiler and a C++20 compiler. The checks use th
 
     python reproduce.py
 
-The program verifies the input hashes and writes a new directory under reproduction_runs. It checks all inputs in series and writes result.json only after the requested checks succeed. The option --tables-only runs the construction and shape checks in Python. Use --out with a new directory to keep the reports elsewhere.
+The program verifies the input hashes and writes a new directory under reproduction_runs. It checks all inputs in series and writes result.json only after the requested checks succeed. The option --tables-only runs the Python checks, including the adaptive decision tree. Use --out with a new directory to keep the reports elsewhere.
 
 To compare data with a PDF, install Poppler's pdftotext on PATH or make PyMuPDF available to Python. Choose the option for the PDF you have.
 
@@ -38,6 +38,32 @@ The combined layout checks the five tables in the earlier manuscript. The journa
 | W(8) quintet shapes, Appendix F.1 | `python verify_quintet_shapes.py` enumerates 137,904 equality patterns and tests all 240 ABC prefixes per pattern. It compares the complete sets of patterns with the stated types. At footprint size ten, 120 have no complete prefix, split equally between X and Y, and 30 have a complete prefix. Every footprint of size eleven has a complete prefix. |
 
 Expected counters are in `data/expected_native.json`. The existence of an 84-row separator for W(8) remains open. The replay verifies the finite claims stated in the papers.
+
+## Exact adaptive result for W(7)
+
+The explicit decision tree and its generator were supplied with the
+independent review of the main manuscript. Run the separate verifier
+using Python's standard library.
+
+    python verify_adaptive_w7.py
+
+The tree has 92,160 leaves. The verifier splits the possible steps at
+every node using the gcd criterion modulo 510510 and compares those
+answers with the clique-product test. All steps reach their own labels.
+The worst depth is 28, attained by 50 steps.
+
+The file `data/adaptive/tree28.txt` lists one signed integer per
+preorder node. Nonnegative integers index queries in the zero-based
+lexicographic order of the one-based alphabets 2, 4, 6, 10, 12, 16.
+The zero subtree comes first. A negative integer v encodes the
+leaf with label -1 - v. The manifest records the SHA-256
+of the LF certificate.
+
+The optional C++20 generator can rebuild the tree with its default seed.
+
+    c++ -O3 -std=c++20 native/adaptive/build_tree.cpp -o build_tree
+    ./build_tree > regenerated.txt
+    python verify_adaptive_w7.py regenerated.txt
 
 ## Tetrahedral exclusion and the 83-row seed
 
@@ -110,7 +136,7 @@ of them, so admissible cell weights must sum to at least four.
 
 Run `python verify_varied_seeds.py` from this directory. The script uses the Python standard library. It checks all fifteen partitions of the marked tetrahedral colours, the two additional starting sets, each of the sixty extensions in `data/varied`, and one mixed two-block example.
 
-The varied seeds and extension chains are public at [commit `c06860a`](https://github.com/mirceag70/WhlClq/commit/c06860ada999cc69f467d9556354667b69eb9716). `data/varied/q20_split_moves.json` pairs the eight original rows with the corresponding rows after splitting the two classes. Table 4 gives the intervals certified by the supplied chains.
+The varied seeds and extension chains are public at [commit `c06860a`](https://github.com/mirceag70/WhlClq/commit/c06860ada999cc69f467d9556354667b69eb9716). `data/varied/q20_split_moves.json` pairs the eight original rows with the corresponding rows after splitting the two classes. Table 3 gives the intervals certified by the supplied chains.
 
 ## Readouts with one missing or incorrect bit
 

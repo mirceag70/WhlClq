@@ -13,6 +13,7 @@ import signal
 import subprocess
 
 from check_pdf_tables import EDITIONS, check as compare_pdf
+from verify_adaptive_w7 import verify_adaptive_w7
 from verify_quintet_shapes import verify_quintet_shapes
 from verify_tables import DATA, ROOT, blind_sets, require, rows_from, verify
 from verify_w8_cell_weights import verify_cell_weights
@@ -208,7 +209,8 @@ def main():
     out = (args.out or ROOT / "reproduction_runs" / stamp).resolve()
     out.mkdir(parents=True, exist_ok=False)
     report = {} if args.w8_followups_only else {
-        "tables": verify(), "quintet_shapes": verify_quintet_shapes()
+        "tables": verify(), "quintet_shapes": verify_quintet_shapes(),
+        "adaptive_W7": verify_adaptive_w7(),
     }
     if args.pdf:
         edition = args.paper or "combined"
