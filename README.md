@@ -15,7 +15,7 @@ Use Python 3.10 or later, a C11 compiler and a C++20 compiler. The checks use th
 
     python reproduce.py
 
-The program verifies the input hashes and writes a new directory under reproduction_runs. It checks all inputs in series and writes result.json only after the requested checks succeed. The option --tables-only runs the Python checks, including the adaptive decision tree. Use --out with a new directory to keep the reports elsewhere.
+The program verifies the input hashes and writes a new directory under reproduction_runs. It checks all inputs in series and writes result.json only after the requested checks succeed. The option --tables-only runs the Python checks, including the adaptive decision tree and the varied-alphabet and balanced seeds. Use --out with a new directory to keep the reports elsewhere.
 
 To compare data with a PDF, install Poppler's pdftotext on PATH or make PyMuPDF available to Python. Choose the option for the PDF you have.
 
@@ -134,9 +134,11 @@ of them, so admissible cell weights must sum to at least four.
 
 ## Expanded clique-product family
 
-Run `python verify_varied_seeds.py` from this directory. The script uses the Python standard library. It checks all fifteen partitions of the marked tetrahedral colours, the two additional starting sets, each of the sixty extensions in `data/varied`, and one mixed two-block example.
+Run `python verify_varied_seeds.py` from this directory. The script uses the Python standard library. It checks all fifteen marked-vertex partitions, all eight opposite-edge coarsenings of the marked-edge seed, the ordered-pair variant, the two additional starting sets, every intermediate set in the six extension chains (119 added classes), and two mixed two-block examples. It also checks the local amalgamation condition at the new endpoints.
 
-The varied seeds and extension chains are public at [commit `c06860a`](https://github.com/mirceag70/WhlClq/commit/c06860ada999cc69f467d9556354667b69eb9716). `data/varied/q20_split_moves.json` pairs the eight original rows with the corresponding rows after splitting the two classes. Table 3 gives the intervals certified by the supplied chains.
+The earlier varied seeds and extension chains were published at [commit `c06860a`](https://github.com/mirceag70/WhlClq/commit/c06860ada999cc69f467d9556354667b69eb9716). `data/varied/q20_split_moves.json` pairs the eight original rows with the corresponding rows after splitting the two classes. The marked-edge recipe generates `data/varied/seed_c12_d12_n16.csv`. The new chains are `data/varied/extension_c11_d12.csv` (through last order 40) and `data/varied/extension_c12_d12.csv` (through last order 51). For order 11 on C, identify the marked edges 01 and 23, then compact the remaining C labels in increasing order. Both chains use lexicographic one-based labels for the tetrahedral edges and ordered pairs, with the marked edge labels following the unmarked ones and the ordered-pair E labels following the four vertex labels.
+
+The balanced 36-row seed has a structural compatibility proof in the paper. Run `python verify_balanced_seed.py` to check the reduced column table, all 24 listed quartets, their six-part compatibility graph, the distinguishing-type tests and the signatures of the separating families.
 
 ## Readouts with one missing or incorrect bit
 
@@ -162,4 +164,4 @@ The expected report is in `data/robust_readouts_verification.json`. The separate
 
 ## Earlier PDF checks
 
-`local_replay.json`, `editorial_replay.json`, `review_revision_replay.json` and `expanded_submission_replay.json` record checks of earlier PDF editions. For a newer PDF, pass its path to `check_pdf_tables.py` with the matching `--paper` option. The tables and verifier sources are tracked directly here.
+`local_replay.json`, `editorial_replay.json`, `review_revision_replay.json` and `expanded_submission_replay.json` record checks of earlier PDF editions. `primary_symbolic_replay.json` identifies the revised main PDF and the checks for the new marked-edge chains and the balanced seed. For a newer PDF, pass its path to `check_pdf_tables.py` with the matching `--paper` option. The tables and verifier sources are tracked directly here.

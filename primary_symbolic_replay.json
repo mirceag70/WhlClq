@@ -1,0 +1,840 @@
+{
+  "status": "PASS",
+  "paper": {
+    "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+    "sha256": "a768185c7be2646842cb25e55fd48e08b59ba64fce311e4526f78ea1b0232564",
+    "pages": 39,
+    "visible_version": false,
+    "previous_sha256": "324e8b962a7f04411175e923a6dd32fb43c0e5da1d04a5727ddfbe911e375825"
+  },
+  "unchanged_companion_sha256": "dca7190b9a98610514468afb36697261e72009e8bd673119816c357a46ebbdb5",
+  "printed_tables": {
+    "previous_seed_and_readout_tables": 5,
+    "varied_optima_table": [
+      [
+        6,
+        6,
+        10,
+        36
+      ],
+      [
+        7,
+        12,
+        16,
+        27,
+        60,
+        104
+      ],
+      [
+        8,
+        8,
+        16,
+        19,
+        60,
+        72
+      ],
+      [
+        8,
+        12,
+        16,
+        36,
+        60,
+        140
+      ],
+      [
+        9,
+        12,
+        16,
+        42,
+        60,
+        164
+      ],
+      [
+        10,
+        12,
+        16,
+        50,
+        60,
+        196
+      ],
+      [
+        11,
+        12,
+        16,
+        40,
+        60,
+        156
+      ],
+      [
+        12,
+        12,
+        16,
+        51,
+        60,
+        200
+      ]
+    ],
+    "balanced_seed_rows": 36
+  },
+  "varied_seeds": {
+    "status": "PASS",
+    "coarsenings": [
+      {
+        "orders": [
+          4,
+          6,
+          7,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 32256,
+        "partial_vertices": 49504,
+        "partial_collision_pairs": 1308,
+        "mark_partition": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1557,
+        "mark_partition": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1557,
+        "mark_partition": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1344,
+        "mark_partition": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1806,
+        "mark_partition": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1557,
+        "mark_partition": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1344,
+        "mark_partition": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1806,
+        "mark_partition": [
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1344,
+        "mark_partition": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 36864,
+        "partial_vertices": 55692,
+        "partial_collision_pairs": 1557,
+        "mark_partition": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1806,
+        "mark_partition": [
+          0,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1806,
+        "mark_partition": [
+          0,
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1806,
+        "mark_partition": [
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1806,
+        "mark_partition": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "orders": [
+          4,
+          6,
+          10,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 46080,
+        "partial_vertices": 68068,
+        "partial_collision_pairs": 2268,
+        "mark_partition": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "marked_edge_coarsenings": [
+      {
+        "orders": [
+          4,
+          6,
+          12,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 55296,
+        "partial_vertices": 80444,
+        "partial_collision_pairs": 2376,
+        "opposite_pair_mask": 0
+      },
+      {
+        "orders": [
+          4,
+          6,
+          11,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 50688,
+        "partial_vertices": 74256,
+        "partial_collision_pairs": 2044,
+        "opposite_pair_mask": 1
+      },
+      {
+        "orders": [
+          4,
+          6,
+          11,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 50688,
+        "partial_vertices": 74256,
+        "partial_collision_pairs": 2044,
+        "opposite_pair_mask": 2
+      },
+      {
+        "orders": [
+          4,
+          6,
+          10,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 46080,
+        "partial_vertices": 68068,
+        "partial_collision_pairs": 1712,
+        "opposite_pair_mask": 3
+      },
+      {
+        "orders": [
+          4,
+          6,
+          11,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 50688,
+        "partial_vertices": 74256,
+        "partial_collision_pairs": 2044,
+        "opposite_pair_mask": 4
+      },
+      {
+        "orders": [
+          4,
+          6,
+          10,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 46080,
+        "partial_vertices": 68068,
+        "partial_collision_pairs": 1712,
+        "opposite_pair_mask": 5
+      },
+      {
+        "orders": [
+          4,
+          6,
+          10,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 46080,
+        "partial_vertices": 68068,
+        "partial_collision_pairs": 1712,
+        "opposite_pair_mask": 6
+      },
+      {
+        "orders": [
+          4,
+          6,
+          9,
+          12,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 41472,
+        "partial_vertices": 61880,
+        "partial_collision_pairs": 1380,
+        "opposite_pair_mask": 7
+      }
+    ],
+    "ordered_pair_variant": {
+      "orders": [
+        4,
+        6,
+        12,
+        12,
+        16
+      ],
+      "rows": 60,
+      "full_signatures": 55296,
+      "partial_vertices": 80444,
+      "partial_collision_pairs": 2892
+    },
+    "other_seeds": [
+      {
+        "orders": [
+          4,
+          6,
+          8,
+          8,
+          16
+        ],
+        "rows": 60,
+        "full_signatures": 24576,
+        "partial_vertices": 38556,
+        "partial_collision_pairs": 1085
+      },
+      {
+        "orders": [
+          4,
+          6,
+          12,
+          12,
+          20
+        ],
+        "rows": 76,
+        "full_signatures": 69120,
+        "partial_vertices": 99372,
+        "partial_collision_pairs": 1834
+      }
+    ],
+    "extensions": [
+      {
+        "c": 7,
+        "d": 12,
+        "checked_through": 27,
+        "signatures": {
+          "17": 34272,
+          "18": 36288,
+          "19": 38304,
+          "20": 40320,
+          "21": 42336,
+          "22": 44352,
+          "23": 46368,
+          "24": 48384,
+          "25": 50400,
+          "26": 52416,
+          "27": 54432
+        }
+      },
+      {
+        "c": 8,
+        "d": 8,
+        "checked_through": 19,
+        "signatures": {
+          "17": 26112,
+          "18": 27648,
+          "19": 29184
+        }
+      },
+      {
+        "c": 8,
+        "d": 12,
+        "checked_through": 36,
+        "signatures": {
+          "17": 39168,
+          "18": 41472,
+          "19": 43776,
+          "20": 46080,
+          "21": 48384,
+          "22": 50688,
+          "23": 52992,
+          "24": 55296,
+          "25": 57600,
+          "26": 59904,
+          "27": 62208,
+          "28": 64512,
+          "29": 66816,
+          "30": 69120,
+          "31": 71424,
+          "32": 73728,
+          "33": 76032,
+          "34": 78336,
+          "35": 80640,
+          "36": 82944
+        }
+      },
+      {
+        "c": 9,
+        "d": 12,
+        "checked_through": 42,
+        "signatures": {
+          "17": 44064,
+          "18": 46656,
+          "19": 49248,
+          "20": 51840,
+          "21": 54432,
+          "22": 57024,
+          "23": 59616,
+          "24": 62208,
+          "25": 64800,
+          "26": 67392,
+          "27": 69984,
+          "28": 72576,
+          "29": 75168,
+          "30": 77760,
+          "31": 80352,
+          "32": 82944,
+          "33": 85536,
+          "34": 88128,
+          "35": 90720,
+          "36": 93312,
+          "37": 95904,
+          "38": 98496,
+          "39": 101088,
+          "40": 103680,
+          "41": 106272,
+          "42": 108864
+        }
+      },
+      {
+        "c": 11,
+        "d": 12,
+        "checked_through": 40,
+        "signatures": {
+          "17": 53856,
+          "18": 57024,
+          "19": 60192,
+          "20": 63360,
+          "21": 66528,
+          "22": 69696,
+          "23": 72864,
+          "24": 76032,
+          "25": 79200,
+          "26": 82368,
+          "27": 85536,
+          "28": 88704,
+          "29": 91872,
+          "30": 95040,
+          "31": 98208,
+          "32": 101376,
+          "33": 104544,
+          "34": 107712,
+          "35": 110880,
+          "36": 114048,
+          "37": 117216,
+          "38": 120384,
+          "39": 123552,
+          "40": 126720
+        },
+        "endpoint_local": {
+          "orders": [
+            4,
+            6,
+            11,
+            12,
+            40
+          ],
+          "rows": 156,
+          "full_signatures": 126720,
+          "partial_vertices": 179088,
+          "partial_collision_pairs": 1584
+        }
+      },
+      {
+        "c": 12,
+        "d": 12,
+        "checked_through": 51,
+        "signatures": {
+          "17": 58752,
+          "18": 62208,
+          "19": 65664,
+          "20": 69120,
+          "21": 72576,
+          "22": 76032,
+          "23": 79488,
+          "24": 82944,
+          "25": 86400,
+          "26": 89856,
+          "27": 93312,
+          "28": 96768,
+          "29": 100224,
+          "30": 103680,
+          "31": 107136,
+          "32": 110592,
+          "33": 114048,
+          "34": 117504,
+          "35": 120960,
+          "36": 124416,
+          "37": 127872,
+          "38": 131328,
+          "39": 134784,
+          "40": 138240,
+          "41": 141696,
+          "42": 145152,
+          "43": 148608,
+          "44": 152064,
+          "45": 155520,
+          "46": 158976,
+          "47": 162432,
+          "48": 165888,
+          "49": 169344,
+          "50": 172800,
+          "51": 176256
+        },
+        "endpoint_local": {
+          "orders": [
+            4,
+            6,
+            12,
+            12,
+            51
+          ],
+          "rows": 200,
+          "full_signatures": 176256,
+          "partial_vertices": 246064,
+          "partial_collision_pairs": 1872
+        }
+      }
+    ],
+    "extension_signatures_checked": 10059552,
+    "mixed_example": {
+      "orders": [
+        4,
+        12,
+        19,
+        20,
+        54
+      ],
+      "rows": 208,
+      "full_signatures": 984960
+    },
+    "larger_mixed_example": {
+      "orders": [
+        4,
+        12,
+        24,
+        24,
+        102
+      ],
+      "rows": 400,
+      "full_signatures": 2820096
+    }
+  },
+  "balanced_seed": {
+    "status": "PASS",
+    "column_table": {
+      "1,2": 0,
+      "3,6": 8
+    },
+    "part_footprints": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48
+    ],
+    "distinguishing_types": {
+      "transposition": [
+        [],
+        [],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "multiplicity": [
+        [
+          1,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "final_representatives": [
+        0,
+        1
+      ]
+    },
+    "families": {
+      "separating_families": 24,
+      "signatures_checked": 207360,
+      "printed_partial_vertices": 15092,
+      "printed_collision_pairs": 1584
+    }
+  },
+  "one_miss_bounds": {
+    "five_rows": 174,
+    "six_rows": 48,
+    "proof": "Symbolic slicing proof in Appendix D.3",
+    "auxiliary_checks": {
+      "3": {
+        "noninjective": 90,
+        "injective": 102,
+        "partitions": 125
+      },
+      "4": {
+        "noninjective": 36,
+        "injective": 24,
+        "partitions": 3375
+      }
+    }
+  },
+  "integrated_replay": {
+    "status": "PASS",
+    "command": "python reproduce.py --tables-only --pdf <main PDF> --paper ejc",
+    "check_sections": [
+      "tables",
+      "quintet_shapes",
+      "adaptive_W7",
+      "varied_alphabets",
+      "balanced_seed",
+      "printed_tables_checked",
+      "pdf_edition",
+      "status"
+    ],
+    "printed_tables_checked": 5,
+    "matches_individual_new_checks": true
+  }
+}
