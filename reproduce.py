@@ -16,6 +16,7 @@ from check_pdf_tables import EDITIONS, check as compare_pdf
 from verify_adaptive_w7 import verify_adaptive_w7
 from verify_balanced_seed import verify as verify_balanced_seed
 from verify_hn import verify as verify_hn
+from verify_h70 import verify as verify_h70
 from verify_quintet_shapes import verify_quintet_shapes
 from verify_tables import DATA, ROOT, blind_sets, require, rows_from, verify
 from verify_varied_seeds import verify as verify_varied_seeds
@@ -217,6 +218,7 @@ def main():
         "varied_alphabets": verify_varied_seeds(),
         "balanced_seed": verify_balanced_seed(),
         "H_n_profile": verify_hn(),
+        "H65_through_H70": verify_h70(),
     }
     if args.pdf:
         edition = args.paper or "combined"

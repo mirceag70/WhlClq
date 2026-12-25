@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "orders": {
+    "65": {
+      "rows": 256,
+      "full_signatures": 187200,
+      "partial_vertices": 264264,
+      "partial_collision_pairs": 2160
+    },
+    "66": {
+      "rows": 260,
+      "full_signatures": 190080,
+      "partial_vertices": 268268,
+      "partial_collision_pairs": 2184
+    },
+    "67": {
+      "rows": 264,
+      "full_signatures": 192960,
+      "partial_vertices": 272272,
+      "partial_collision_pairs": 2208
+    },
+    "68": {
+      "rows": 268,
+      "full_signatures": 195840,
+      "partial_vertices": 276276,
+      "partial_collision_pairs": 2232
+    },
+    "69": {
+      "rows": 272,
+      "full_signatures": 198720,
+      "partial_vertices": 280280,
+      "partial_collision_pairs": 2256
+    },
+    "70": {
+      "rows": 276,
+      "full_signatures": 201600,
+      "partial_vertices": 284284,
+      "partial_collision_pairs": 2280
+    }
+  },
+  "retained_quartets": 24,
+  "new_orbit_sizes": [
+    6,
+    12,
+    12,
+    12
+  ],
+  "endpoint_blind_points": 2208,
+  "mixed_n140_signatures": 3252480,
+  "paper": {
+    "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+    "sha256": "20a9d690c1d7a72052d1ea2ca05f3688f0dd09a39b6707d250a50b92b85a42d6",
+    "pages": 43,
+    "visible_version": false,
+    "paper_option": "ejc"
+  },
+  "printed_data": {
+    "previous_tables": 5,
+    "replacement_representative_rows": 16,
+    "exact_value_intervals": [
+      [
+        6,
+        6,
+        10,
+        36
+      ],
+      [
+        7,
+        12,
+        16,
+        27,
+        60,
+        104
+      ],
+      [
+        8,
+        8,
+        16,
+        19,
+        60,
+        72
+      ],
+      [
+        8,
+        12,
+        16,
+        36,
+        60,
+        140
+      ],
+      [
+        9,
+        12,
+        16,
+        42,
+        60,
+        164
+      ],
+      [
+        10,
+        12,
+        16,
+        70,
+        60,
+        276
+      ],
+      [
+        11,
+        12,
+        16,
+        40,
+        60,
+        156
+      ],
+      [
+        12,
+        12,
+        16,
+        51,
+        60,
+        200
+      ]
+    ]
+  },
+  "endpoint_formula_control": "Exact dynamic-programming comparison for 1 <= j <= 50",
+  "integrated_replay": {
+    "status": "PASS",
+    "sections": [
+      "tables",
+      "quintet_shapes",
+      "adaptive_W7",
+      "varied_alphabets",
+      "balanced_seed",
+      "H_n_profile",
+      "H65_through_H70",
+      "printed_tables_checked",
+      "pdf_edition",
+      "status"
+    ],
+    "pdf_before_review_clarifications": "bdfe393542416407f737ab6dbca103d53682fd13e78010b4cf8b9c96d6ba8493",
+    "printed_tables_rechecked_on_final_pdf": 5
+  }
+}

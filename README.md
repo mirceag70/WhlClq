@@ -158,6 +158,15 @@ the two local quartet replacements described in the paper.
 The tests also run under `python reproduce.py --tables-only`.
 `hn_profile_replay.json` identifies the PDF and records the checks.
 
+Run `python verify_h70.py` for the orbit replacement. It preserves the
+four core triples and two of the five quartet orbits of T64. It adjoins
+one orbit of six quartets and three of twelve. The two tables
+`data/s65.csv` and `data/s70.csv` have 256 and 276 rows.
+The verifier generates their rows from the printed representatives,
+checks every full and partial signature from order 65 through 70,
+and verifies the two-block endpoint at order 140.
+`h70_orbit_replay.json` identifies the corresponding PDF.
+
 ## Readouts with one missing or incorrect bit
 
 `data/varied/seed_c8_d8_n16.csv` supplies the 60 base tests. Append the 30 group-2 rows in `data/robust_readouts_augmentations.csv` for the one-erasure schedule, then the 24 group-3 rows for the one-error schedule. The response is 1 exactly when a state differs from the test in every coordinate. The healthy state has the all-ones response. The verifier forms every signature from these rules and compares every unordered pair, including pairs with the healthy state.
