@@ -140,6 +140,24 @@ The earlier varied seeds and extension chains were published at [commit `c06860a
 
 The balanced 36-row seed has a structural compatibility proof in the paper. Run `python verify_balanced_seed.py` to check the reduced column table, all 24 listed quartets, their six-part compatibility graph, the distinguishing-type tests and the signatures of the separating families.
 
+## The H_n profile
+
+Run `python verify_hn.py` to check the four printed orbit representatives
+against `data/t64.csv`, verify every prefix from 16 to 64 classes, and
+check the two-block example with 128 classes. The fixed-set terminality
+check covers both a new quartet and the replacement-triple case. The latter
+keeps the existing rows in their original classes and tests the injective
+columns subject to the forced first two entries. Earlier terminality
+certificates for the independent Q50 branch are preserved above.
+
+The same program constructs the quintets for the exact tail from the
+six-cycle decomposition in the paper. It checks the partition of the
+2,880 projected points and compares all signatures at 240 classes and for
+every last order from 472 to 480. The certificates below order 480 use
+the two local quartet replacements described in the paper.
+The tests also run under `python reproduce.py --tables-only`.
+`hn_profile_replay.json` identifies the PDF and records the checks.
+
 ## Readouts with one missing or incorrect bit
 
 `data/varied/seed_c8_d8_n16.csv` supplies the 60 base tests. Append the 30 group-2 rows in `data/robust_readouts_augmentations.csv` for the one-erasure schedule, then the 24 group-3 rows for the one-error schedule. The response is 1 exactly when a state differs from the test in every coordinate. The healthy state has the all-ones response. The verifier forms every signature from these rules and compares every unordered pair, including pairs with the healthy state.

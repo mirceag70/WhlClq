@@ -1,0 +1,205 @@
+{
+  "status": "PASS",
+  "orbit_extension": {
+    "classes": 64,
+    "blind_points": 2064,
+    "prefix_signatures": {
+      "16": 46080,
+      "17": 48960,
+      "18": 51840,
+      "19": 54720,
+      "20": 57600,
+      "21": 60480,
+      "22": 63360,
+      "23": 66240,
+      "24": 69120,
+      "25": 72000,
+      "26": 74880,
+      "27": 77760,
+      "28": 80640,
+      "29": 83520,
+      "30": 86400,
+      "31": 89280,
+      "32": 92160,
+      "33": 95040,
+      "34": 97920,
+      "35": 100800,
+      "36": 103680,
+      "37": 106560,
+      "38": 109440,
+      "39": 112320,
+      "40": 115200,
+      "41": 118080,
+      "42": 120960,
+      "43": 123840,
+      "44": 126720,
+      "45": 129600,
+      "46": 132480,
+      "47": 135360,
+      "48": 138240,
+      "49": 141120,
+      "50": 144000,
+      "51": 146880,
+      "52": 149760,
+      "53": 152640,
+      "54": 155520,
+      "55": 158400,
+      "56": 161280,
+      "57": 164160,
+      "58": 167040,
+      "59": 169920,
+      "60": 172800,
+      "61": 175680,
+      "62": 178560,
+      "63": 181440,
+      "64": 184320
+    },
+    "endpoint_signatures": 184320,
+    "partial_vertices": 260260,
+    "partial_collision_pairs": 2136,
+    "mixed_n128_signatures": 2973696
+  },
+  "fixed_set_terminality": {
+    "quartet_extensions": 0,
+    "replacement_triples": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "exact_tail": {
+    "classes": 480,
+    "rows": 2400,
+    "covered_points": 2880,
+    "missing_edges": 60,
+    "two_root_signatures": 691200,
+    "full_signatures": 1382400
+  },
+  "before_tail": {
+    "479": {
+      "rows": 2395,
+      "signatures": 1379520
+    },
+    "478": {
+      "rows": 2390,
+      "signatures": 1376640
+    },
+    "477": {
+      "rows": 2384,
+      "signatures": 1373760
+    },
+    "476": {
+      "rows": 2379,
+      "signatures": 1370880
+    },
+    "475": {
+      "rows": 2374,
+      "signatures": 1368000
+    },
+    "474": {
+      "rows": 2368,
+      "signatures": 1365120
+    },
+    "473": {
+      "rows": 2363,
+      "signatures": 1362240
+    },
+    "472": {
+      "rows": 2358,
+      "signatures": 1359360
+    }
+  },
+  "paper": {
+    "file": "Open_Neighborhood_Identification_Clique_Products.pdf",
+    "sha256": "27e9cbd8067af57bce66a3e8e5be8c578f0f7eb0b1966d1ccf2042168935eb02",
+    "pages": 43,
+    "visible_version": false,
+    "paper_option": "ejc"
+  },
+  "printed_data": {
+    "previous_tables": 5,
+    "orbit_representative_rows": 16,
+    "exact_value_intervals": [
+      [
+        6,
+        6,
+        10,
+        36
+      ],
+      [
+        7,
+        12,
+        16,
+        27,
+        60,
+        104
+      ],
+      [
+        8,
+        8,
+        16,
+        19,
+        60,
+        72
+      ],
+      [
+        8,
+        12,
+        16,
+        36,
+        60,
+        140
+      ],
+      [
+        9,
+        12,
+        16,
+        42,
+        60,
+        164
+      ],
+      [
+        10,
+        12,
+        16,
+        64,
+        60,
+        252
+      ],
+      [
+        11,
+        12,
+        16,
+        40,
+        60,
+        156
+      ],
+      [
+        12,
+        12,
+        16,
+        51,
+        60,
+        200
+      ]
+    ]
+  },
+  "endpoint_formula_control": "Exact dynamic-programming comparison for 1 <= j <= 40",
+  "integrated_replay": {
+    "status": "PASS",
+    "command": "python reproduce.py --tables-only --pdf <main PDF> --paper ejc",
+    "sections": [
+      "tables",
+      "quintet_shapes",
+      "adaptive_W7",
+      "varied_alphabets",
+      "balanced_seed",
+      "H_n_profile",
+      "printed_tables_checked",
+      "pdf_edition",
+      "status"
+    ],
+    "printed_tables_checked": 5
+  }
+}
